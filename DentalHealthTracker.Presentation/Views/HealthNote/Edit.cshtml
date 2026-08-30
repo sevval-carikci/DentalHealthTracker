@@ -1,0 +1,106 @@
+@model DentalHealthTracker.Entities.Models.HealthNote
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Sağlık Notu Düzenle</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Edit"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <input type="hidden" asp-for="HealthNoteId" />
+                        <input type="hidden" asp-for="UserId" />
+                        <input type="hidden" asp-for="ImagePath" />
+
+                        <div class="mb-3">
+
+                            <label asp-for="Description"
+                                   class="form-label">
+                                Açıklama
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Sağlık notunuzu yazın...">
+                            </textarea>
+
+                            <span asp-validation-for="Description"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        @if (!string.IsNullOrEmpty(Model.ImagePath))
+                        {
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Mevcut Görsel
+                                </label>
+
+                                <div>
+                                    <img src="@Model.ImagePath"
+                                         alt="Mevcut sağlık notu görseli"
+                                         width="150"
+                                         height="150"
+                                         class="rounded"
+                                         style="object-fit: cover;" />
+                                </div>
+
+                            </div>
+                        }
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Yeni Görsel
+                            </label>
+
+                            <input type="file"
+                                   name="image"
+                                   class="form-control"
+                                   accept="image/*" />
+
+                            <div class="form-text">
+                                Yeni bir görsel seçmezseniz mevcut görsel korunur.
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <a asp-controller="DentalHealth" asp-action="Index"
+                               class="btn btn-secondary">
+                                İptal
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Güncelle
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

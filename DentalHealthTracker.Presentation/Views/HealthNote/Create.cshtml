@@ -1,0 +1,79 @@
+@model DentalHealthTracker.Entities.Models.HealthNote
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Yeni Sağlık Notu</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Create"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label asp-for="Description"
+                                   class="form-label">
+                                Açıklama
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Sağlık notunuzu yazın...">
+                            </textarea>
+
+                            <span asp-validation-for="Description"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Görsel
+                            </label>
+
+                            <input type="file"
+                                   name="image"
+                                   class="form-control"
+                                   accept="image/*" />
+
+                            <div class="form-text">
+                                JPG, JPEG veya PNG formatında bir görsel seçebilirsiniz.
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <a asp-action="Index"
+                               class="btn btn-secondary">
+                                İptal
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Kaydet
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

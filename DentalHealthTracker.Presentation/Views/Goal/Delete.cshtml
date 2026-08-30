@@ -1,0 +1,26 @@
+@model DentalHealthTracker.Presentation.ViewModels.GoalDeleteViewModel
+
+<h2>Hedef Sil</h2>
+
+<h3>Bu hedefi silmek istediğinize emin misiniz?</h3>
+
+<div>
+    <p><strong>Hedef:</strong> @Model.Goal.Title</p>
+    <p><strong>Açıklama:</strong> @Model.Goal.Description</p>
+</div>
+
+@if (Model.RecordCount > 0)
+{
+    <div class="alert alert-warning">
+        <strong>Dikkat:</strong> Bu hedefe ait <strong>@Model.RecordCount</strong> adet durum kaydı var.
+        Hedefi silersen, bu kayıtlar da silinecek. Bu işlem geri alınamaz.
+    </div>
+}
+
+<form asp-controller="Goal" asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Goal.GoalId" name="GoalId" />
+    <input type="hidden" asp-for="Goal.UserId" name="UserId" />
+
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-controller="DentalHealth" asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

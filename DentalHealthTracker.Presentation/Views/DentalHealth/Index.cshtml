@@ -1,0 +1,241 @@
+@model DentalHealthTracker.Presentation.ViewModels.DentalHealthViewModel
+
+<h2>Ağız ve Diş Sağlığı</h2>
+
+<!-- Sekme başlıkları -->
+<ul class="nav nav-tabs mb-4" id="dentalTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="durum-tab" data-bs-toggle="tab" data-bs-target="#durum" type="button" role="tab">Durum</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="hedef-tab" data-bs-toggle="tab" data-bs-target="#hedef" type="button" role="tab">Hedef</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="dentalTabsContent">
+
+    <!-- ============ DURUM SEKMESİ ============ -->
+    <div class="tab-pane fade show active" id="durum" role="tabpanel">
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5>Son 7 Gün Özeti</h5>
+                <p>Toplam kayıt: @Model.RecordsLast7Days</p>
+                <p>Tamamlanan: @Model.CompletedLast7Days</p>
+                <p>Tamamlanma oranı: %@Model.CompletionRateLast7Days.ToString("0.0")</p>
+            </div>
+        </div>
+
+        @if (Model.RandomSuggestion is not null)
+        {
+            <div class="alert alert-info d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>Günün Önerisi:</strong> @Model.RandomSuggestion.Content
+                </div>
+
+                <a asp-controller="Suggestion"
+                   asp-action="Index"
+                   class="btn btn-sm btn-warning">
+                    Tüm Öneriler
+                </a>
+
+            </div>
+        }
+
+        <h5>Hedeflerin İçin Bugünkü Durumu Gir</h5>
+        @if (!Model.Goals.Any())
+        {
+            <p class="text-muted">Henüz bir hedefin yok. "Hedef" sekmesinden ekleyebilirsin.</p>
+        }
+        else
+        {
+            @foreach (var item in Model.Goals)
+            {
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h6>@item.Goal.Title</h6>
+                        <form asp-controller="GoalRecord" asp-action="Create" method="post" class="row g-2 align-items-end">
+                            <input type="hidden" name="GoalId" value="@item.Goal.GoalId" />
+
+                            <div class="col-md-3">
+                                <label class="form-label">Tarih</label>
+                                <input type="date" name="RecordDate" class="form-control" required />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Saat</label>
+                                <input type="time" name="RecordTime" class="form-control" required />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Süre (dk)</label>
+                                <input type="number" name="Duration" class="form-control" min="0" required />
+                            </div>
+                            <div class="col-md-2 form-check ms-2">
+                                <input type="checkbox" name="IsCompleted" value="true" class="form-check-input" id="completed_@item.Goal.GoalId" />
+                                <label class="form-check-label" for="completed_@item.Goal.GoalId">Uygulandı</label>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-primary w-100">Kaydet</button>
+                            </div>
+                        </form>
+
+                        @if (item.Records.Any())
+                        {
+                            <hr />
+                            <h6 class="mt-3">Geçmiş Kayıtlar</h6>
+                            <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Saat</th>
+                                    <th>Süre (dk)</th>
+                                    <th>Uygulandı mı</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var record in item.Records)
+                                {
+                                    <tr>
+                                        <td>@record.RecordDate.ToString("dd.MM.yyyy")</td>
+                                        <td>@record.RecordTime.ToString(@"hh\:mm")</td>
+                                        <td>@record.Duration</td>
+                                        <td>@(record.IsCompleted ? "✅ Evet" : "❌ Hayır")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            </table>
+                        }
+                        
+                    </div>
+                </div>
+            }
+        }
+
+        <hr />
+
+        <h5>Not Ekle</h5>
+        <form asp-controller="HealthNote" asp-action="Create" method="post" enctype="multipart/form-data" class="mb-4">
+            <div class="mb-2">
+                <label class="form-label">Açıklama</label>
+                <textarea name="Description" class="form-control" required></textarea>
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Görsel (isteğe bağlı)</label>
+                <input type="file" name="image" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Notu Kaydet</button>
+        </form>
+
+        @if (Model.HealthNotes.Any())
+{
+    <h6>Geçmiş Notların</h6>
+
+    @foreach (var note in Model.HealthNotes)
+    {
+        <div class="border rounded p-2 mb-2">
+
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-controller="HealthNote"
+                   asp-action="Delete"
+                   asp-route-id="@note.HealthNoteId"
+                   class="btn btn-sm btn-danger">
+                    Sil
+                </a>
+
+                <a asp-controller="HealthNote"
+                   asp-action="Edit"
+                   asp-route-id="@note.HealthNoteId"
+                   class="btn btn-sm btn-warning">
+                    Düzenle
+                </a>
+            </div>
+
+            <p class="mt-2">@note.Description</p>
+
+            @if (!string.IsNullOrEmpty(note.ImagePath))
+            {
+                <img src="@note.ImagePath" style="max-width:150px;" />
+            }
+
+            <div class="text-muted small mt-2">
+                @note.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+            </div>
+
+        </div>
+    }
+}
+    </div>
+
+    <!-- ============ HEDEF SEKMESİ ============ -->
+    <div class="tab-pane fade" id="hedef" role="tabpanel">
+
+        <h5>Yeni Hedef Ekle</h5>
+        <form asp-controller="Goal" asp-action="Create" method="post" class="row g-2 mb-4">
+            <div class="col-md-4">
+                <label class="form-label">Başlık</label>
+                <input type="text" name="Title" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Açıklama</label>
+                <input type="text" name="Description" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Periyot Birimi</label>
+                <select name="PeriodUnit" class="form-control">
+                    <option value="Gün">Gün</option>
+                    <option value="Hafta">Hafta</option>
+                    <option value="Ay">Ay</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Sıklık</label>
+                <input type="number" name="Frequency" class="form-control" min="1" value="1" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Önem Derecesi</label>
+                <select name="Importance" class="form-control">
+                    <option value="Düşük">Düşük</option>
+                    <option value="Orta">Orta</option>
+                    <option value="Yüksek">Yüksek</option>
+                </select>
+            </div>
+            <div class="col-md-2 align-self-end">
+                <button type="submit" class="btn btn-primary w-100">Ekle</button>
+            </div>
+        </form>
+
+        <h5>Hedeflerin</h5>
+        @if (!Model.Goals.Any())
+        {
+            <p class="text-muted">Henüz hedef eklemedin.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Başlık</th>
+                        <th>Periyot</th>
+                        <th>Önem</th>
+                        <th>Tamamlanma</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Goals)
+                    {
+                        <tr>
+                            <td>@item.Goal.Title</td>
+                            <td>@item.Goal.Frequency / @item.Goal.PeriodUnit</td>
+                            <td>@item.Goal.Importance</td>
+                            <td>%@item.CompletionRate.ToString("0.0") (@item.CompletedRecords/@item.TotalRecords)</td>
+                            <td>
+                                <a asp-controller="Goal" asp-action="Delete" asp-route-id="@item.Goal.GoalId" class="btn btn-sm btn-danger">Sil</a>
+                                <a asp-controller="Goal" asp-action="Edit" asp-route-id="@item.Goal.GoalId" class="btn btn-sm btn-warning">Düzenle</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

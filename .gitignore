@@ -1,0 +1,21 @@
+# Derleme çıktıları — her projede otomatik üretilir, Git'e gerek yok
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio kullanıcı/geçici dosyaları
+.vs/
+*.user
+*.suo
+
+# Hassas ayarlar — şifreleme anahtarı, SMTP şifresi burada
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+
+# Yüklenen sağlık notu görselleri — kullanıcı verisi, depoya gitmemeli
+**/wwwroot/uploads/*
+!**/wwwroot/uploads/.gitkeep
+
+# NuGet paket önbelleği
+*.nupkg
+packages/

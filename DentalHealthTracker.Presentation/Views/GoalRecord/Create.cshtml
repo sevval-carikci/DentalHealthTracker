@@ -1,0 +1,44 @@
+@model IEnumerable<DentalHealthTracker.Entities.Models.Goal>
+
+<h2>Yeni Hedef Kaydı</h2>
+
+<form action="/GoalRecord/Create" method="post">
+
+    <div>
+        <label>Hedef</label>
+
+        <select name="GoalId">
+
+            @foreach (var goal in Model)
+            {
+                <option value="@goal.GoalId">
+                    @goal.Title
+                </option>
+            }
+
+        </select>
+    </div>
+
+    <div>
+        <label>Tarih</label>
+        <input name="RecordDate" type="date" />
+    </div>
+
+    <div>
+        <label>Saat</label>
+        <input name="RecordTime" type="time" />
+    </div>
+
+    <div>
+        <label>Süre</label>
+        <input name="Duration" type="number" />
+    </div>
+
+    <div>
+        <label>Tamamlandı</label>
+        <input name="IsCompleted" type="checkbox" value="true" />
+    </div>
+
+    <button type="submit">Kaydet</button>
+
+</form>

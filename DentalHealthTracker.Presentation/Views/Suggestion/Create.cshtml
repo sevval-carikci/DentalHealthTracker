@@ -1,0 +1,47 @@
+@model DentalHealthTracker.Entities.Models.Suggestion
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Yeni Öneri Ekle</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label">
+                        Öneri İçeriği
+                    </label>
+
+                    <textarea asp-for="Content"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Önerinizi buraya yazın..."></textarea>
+
+                    <span asp-validation-for="Content"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-primary">
+                        Kaydet
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Vazgeç
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

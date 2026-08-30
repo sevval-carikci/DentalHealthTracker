@@ -1,0 +1,20 @@
+@model DentalHealthTracker.Entities.Models.User
+
+<h2>Kullanıcı Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="UserId"/>
+
+    <div>
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName"/>
+    </div>
+
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email"/>
+    </div>
+
+    <button type="submit">Güncelle</button>
+
+</form>

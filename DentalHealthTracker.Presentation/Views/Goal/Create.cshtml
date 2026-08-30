@@ -1,0 +1,34 @@
+@model DentalHealthTracker.Entities.Models.Goal
+
+<h2>Yeni Hedef</h2>
+
+<form action="/Goal/Create" method="post">
+
+    <div>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" />
+    </div>
+
+    <div>
+        <label asp-for="Description"></label>
+        <input asp-for="Description" />
+    </div>
+
+    <div>
+        <label asp-for="Frequency"></label>
+        <input asp-for="Frequency" />
+    </div>
+
+    <div>
+        <label asp-for="PeriodUnit"></label>
+        <input asp-for="PeriodUnit" />
+    </div>
+
+    <div>
+        <label asp-for="Importance"></label>
+        <input asp-for="Importance" />
+    </div>
+
+    <button type="submit">Kaydet</button>
+
+</form>

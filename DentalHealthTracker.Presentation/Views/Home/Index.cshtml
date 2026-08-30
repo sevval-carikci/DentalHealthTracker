@@ -1,0 +1,31 @@
+﻿@model DentalHealthTracker.Presentation.ViewModels.HomeViewModel
+
+<div class="text-center mb-4">
+    <h2>Hoş geldin, @Model.UserFullName</h2>
+    <a asp-controller="User" asp-action="Logout" class="btn btn-outline-danger">Çıkış Yap</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <a asp-controller="User" asp-action="Profile" class="btn btn-secondary w-100">Profilim</a>
+    </div>
+    <div class="col-md-6">
+        <a asp-controller="DentalHealth" asp-action="Index" class="btn btn-primary w-100">Ağız ve Diş Sağlığım</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h4>Son 7 Gün Özeti</h4>
+        <p>Toplam kayıt: @Model.RecordsLast7Days</p>
+        <p>Tamamlanan: @Model.CompletedLast7Days</p>
+        <p>Tamamlanma oranı: %@Model.CompletionRateLast7Days.ToString("0.0")</p>
+    </div>
+</div>
+
+@if (Model.RandomSuggestion is not null)
+{
+    <div class="alert alert-info">
+        <strong>Günün Önerisi:</strong> @Model.RandomSuggestion.Content
+    </div>
+}

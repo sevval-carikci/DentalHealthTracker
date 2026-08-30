@@ -1,0 +1,25 @@
+@model DentalHealthTracker.Entities.Models.HealthNote
+
+<h2>Sağlık Notu Sil</h2>
+
+<h3>Bu sağlık notunu silmek istediğinize emin misiniz?</h3>
+
+<p>
+    <strong>Açıklama:</strong> @Model.Description
+</p>
+
+<p>
+    <strong>Oluşturulma Tarihi:</strong>
+    @Model.CreatedDate.ToShortDateString()
+</p>
+
+<form action="/HealthNote/Delete" method="post">
+
+    <input type="hidden" asp-for="HealthNoteId" />
+    <input type="hidden" asp-for="UserId" />
+
+    <button type="submit">Evet, Sil</button>
+
+    <a asp-controller="DentalHealth" asp-action="Index">İptal</a>
+
+</form>

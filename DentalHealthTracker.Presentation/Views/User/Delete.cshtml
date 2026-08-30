@@ -1,0 +1,23 @@
+@model DentalHealthTracker.Entities.Models.User
+
+<h2>Kullanıcı Sil</h2>
+
+<p>Bu kullanıcıyı silmek istediğinize emin misiniz?</p>
+
+<div>
+    <strong>Ad:</strong> @Model.FullName
+</div>
+
+<div>
+    <strong>Email:</strong> @Model.Email
+</div>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="UserId" />
+
+    <button type="submit">Sil</button>
+
+    <a asp-action="Index">İptal</a>
+
+</form> 
